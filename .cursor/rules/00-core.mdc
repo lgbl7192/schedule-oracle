@@ -1,0 +1,14 @@
+---
+description: Core rules for the Schedule Oracle demo. Always on.
+alwaysApply: true
+---
+# Core
+
+- Read `SPEC.md` and `AGENTS.md` before changing code. SPEC.md wins on product questions.
+- Stack: Node 20+, Express, exceljs, dotenv. Plain HTML, CSS and JS in `public/`. Localhost only.
+- No frameworks, bundlers, TypeScript, ORMs, databases, Docker, auth or cloud deploy.
+- Keep every phase runnable. After any change: `npm run seed && npm start` works, the page loads with no console errors, `npm run reset` restores the demo start state.
+- Stay inside the current phase. Do not refactor other phases' files unless the phase prompt says so.
+- Verify your own work: start the server, curl the endpoints, open http://localhost:3000 in the browser, and report results.
+- Tunable values (weights, tiers, durations, cadence, time-saved minutes) live in `lib/config.js` or the workbook.
+- Commit at the end of each phase with `phase-N: <summary>`.

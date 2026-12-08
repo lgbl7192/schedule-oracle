@@ -1,0 +1,16 @@
+---
+description: Scheduling, ranking and backfill rules. Applies to lib logic files.
+globs: lib/slots.js,lib/backfill.js,lib/outreach.js,lib/prefs.js,lib/insights.js,lib/schedule.js,lib/config.js
+alwaysApply: false
+---
+# Scheduling logic
+
+- A slot is valid only if it sits inside a template block of the right type, does not overlap a booked appointment in that operatory, and passes every active provider preference rule.
+- 15 minute grid. Durations come from the `production_type` sheet.
+- Backfill tiers: A = accepted treatment, no appointment. B = booked later, can move up. Default order A then B, switchable in config and in the UI.
+- Score 0 to 100 = fit 30 + likelihood 25 + preferred day and time 20 + waiting 15 + value 10. Weights live in `lib/config.js`.
+- Exclusions (always shown with reason): ball in patient's court; short-notice rule for complex procedures; contacted within the cadence window; does not fit slot length or block type.
+- Moving a tier B patient up opens their old slot. Add it to the cancellation queue with source "chain".
+- Outreach needs an approval id. First accept books the slot. Everyone else gets a polite "it's been filled" and stays eligible.
+- Every function that ranks or excludes returns a human-readable `why`.
+- Keep functions pure where possible so they are easy to test with plain node scripts.

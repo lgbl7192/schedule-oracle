@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule Oracle — Oral Surgery Scheduling Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-root">
+    <!-- Top Header & KPI Strip -->
+    <header class="top-bar">
+      <div class="top-bar-primary">
+        <div class="brand-group">
+          <a href="#/hub" class="wordmark" aria-label="Schedule Oracle Home">
+            <span class="wordmark-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="16" height="16" rx="4" fill="#0e7c86"/>
+                <path d="M6.5 10.2L9 12.7L13.8 7.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="wordmark-text">Schedule Oracle</span>
+          </a>
+
+          <div class="practice-switcher-wrap">
+            <label for="practice-select" class="sr-only">Practice</label>
+            <select id="practice-select" class="control-select" title="Switch practice location"></select>
+          </div>
+
+          <div class="date-nav" role="group" aria-label="Schedule date navigation">
+            <button type="button" class="btn-icon" id="date-prev-btn" title="Previous business day" aria-label="Previous day">&lsaquo;</button>
+            <input type="date" id="date-picker" class="date-input" min="2026-11-16" max="2026-12-04" />
+            <button type="button" class="btn-icon" id="date-next-btn" title="Next business day" aria-label="Next day">&rsaquo;</button>
+            <button type="button" class="btn btn-ghost btn-compact" id="date-today-btn" title="Jump to Demo Today (Wed Nov 18)">Today</button>
+          </div>
+        </div>
+
+        <div class="status-badges">
+          <button type="button" class="status-pill status-pill-toggle" id="data-source-badge" title="Click to toggle Nightly Drop vs Live API mode">
+            <span class="status-dot dot-teal" id="data-source-dot"></span>
+            <span id="data-source-text">Nightly drop: Nov 17, 11:40 PM</span>
+          </button>
+          <span class="status-pill" id="voice-status-badge" title="Active voice engine status">
+            <span class="status-dot" id="voice-status-dot"></span>
+            <span id="voice-status-text">Voice: scripted</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="kpi-strip" aria-label="Practice KPI summary">
+        <div class="kpi-pill" title="Booked minutes divided by surgery & consult template minutes over the next 10 open business days">
+          <span class="kpi-pill-label">10-Day Fill Rate</span>
+          <span class="kpi-pill-val" id="kpi-fill-rate">—</span>
+        </div>
+        <div class="kpi-pill" title="Unbooked surgery & consult template hours remaining in the current Mon–Fri week">
+          <span class="kpi-pill-label">Open Hours (Week)</span>
+          <span class="kpi-pill-val" id="kpi-open-hours">—</span>
+        </div>
+        <div class="kpi-pill" title="Cancelled or open surgical slots filled via proactive backfill month-to-date">
+          <span class="kpi-pill-label">Slots Recovered</span>
+          <span class="kpi-pill-val" id="kpi-slots-recovered">—</span>
+        </div>
+        <div class="kpi-pill" title="Estimated surgical production recovered through backfill month-to-date">
+          <span class="kpi-pill-label">Production Recovered</span>
+          <span class="kpi-pill-val kpi-pill-good" id="kpi-prod-recovered">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body: Left Navigation + Active Screen -->
+    <div class="workspace-body">
+      <nav class="left-nav" aria-label="Primary navigation">
+        <a href="#/hub" class="nav-link active" data-route="hub">
+          <span class="nav-icon" aria-hidden="true">&#9638;</span>
+          <span>Hub</span>
+          <span class="nav-count" id="nav-open-count" hidden>0</span>
+        </a>
+        <a href="#/schedule" class="nav-link" data-route="schedule">
+          <span class="nav-icon" aria-hidden="true">&#9783;</span>
+          <span>Schedule</span>
+        </a>
+        <a href="#/slot-finder" class="nav-link" data-route="slot-finder">
+          <span class="nav-icon" aria-hidden="true">&#8981;</span>
+          <span>Slot Finder</span>
+        </a>
+        <a href="#/preferences" class="nav-link" data-route="preferences">
+          <span class="nav-icon" aria-hidden="true">&#9881;</span>
+          <span>Preferences</span>
+        </a>
+        <a href="#/insights" class="nav-link" data-route="insights">
+          <span class="nav-icon" aria-hidden="true">&#9650;</span>
+          <span>Insights</span>
+        </a>
+        <a href="#/patient-booking" class="nav-link" data-route="patient-booking">
+          <span class="nav-icon" aria-hidden="true">&#9745;</span>
+          <span>Patient Booking</span>
+        </a>
+        <div class="nav-spacer"></div>
+        <div class="nav-footer-note">
+          <div class="nav-footer-title">Coordinator Control</div>
+          <div class="nav-footer-copy">Outreach always requires Coordinator Lead approval.</div>
+        </div>
+      </nav>
+
+      <main class="screen-host" id="screen-host"></main>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer Host (Quick Edit, Call Copilot Panel, Modals) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="slide-drawer" id="slide-drawer" hidden aria-label="Detail panel"></aside>
+
+  <!-- Modal Host (Presenter '?' Menu, Import Mapping, Confirmations) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

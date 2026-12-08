@@ -1,0 +1,18 @@
+---
+description: UI quality bar and design system for everything in public/.
+globs: public/**
+alwaysApply: false
+---
+# UI bar
+
+- Demo-grade. It must look like a real product a CTO would buy, a clear step past a basic mockup.
+- One design system in `public/styles.css`:
+  - Colors: `--ink #0f1b2d`, `--panel #ffffff`, `--bg #f4f6fa`, `--line #e3e8ef`, `--accent #0e7c86`, `--accent-2 #4f46e5`, `--good #15803d`, `--warn #b45309`, `--bad #b91c1c`.
+  - Block colors: surgery `#dbeafe`, consult `#dcfce7`, emergency `#fef3c7`, open slot hatched.
+  - Font: system-ui stack. Base 15px. Minimum 14px. Spacing on an 8px grid. Radius 10px. Soft shadows.
+- Shared components: top bar, left nav, three-pane hub, card, chip, button (primary, secondary, ghost), table, side panel, confirm card, toast, badge, empty state.
+- Layout works at 1280x720 with no horizontal scroll.
+- Smooth but quick transitions (150 to 250 ms). Highlight what changed after an action (flash the filled slot, the new rule row).
+- Every suggestion and exclusion shows a short "why" in plain words.
+- Copy says "scheduling coordinators" and "the scheduling agent". Never "call center". No copy about replacing staff.
+- No console errors. No external CDNs or fonts, so it works offline.

@@ -1,0 +1,17 @@
+---
+description: Voice and LLM rules. Applies to voice code, LLM code and call UI.
+globs: lib/voice/**,lib/llm.js,public/js/voice*.js,public/js/call*.js
+alwaysApply: false
+---
+# Voice and LLM
+
+- Voice modes from `VOICE_MODE`: `auto` (live if `XAI_API_KEY` is set, else scripted), `live`, `scripted`.
+- Live voice: Grok Voice realtime API, `wss://api.x.ai/v1/realtime?model=${XAI_VOICE_MODEL}`. It follows the OpenAI Realtime protocol (session.update, conversation.item.create, response.create, function calls).
+- The API key stays on the server. The server mints an ephemeral token with `POST https://api.x.ai/v1/realtime/client_secrets`. The browser connects with subprotocol `xai-client-secret.<token>`. Check https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech for exact payloads.
+- The agent acts only through tools that call our local API (find slots, cancel, book, log outcome). No direct workbook writes from voice code.
+- Scripted mode plays the same conversation with browser speechSynthesis and a typed transcript. Same tools, same results.
+- Any error, missing key, or no first audio within 5 seconds switches to scripted mode and shows a "fallback: scripted" badge. The demo never stalls.
+- Presenter controls: Next line, Pause, Restart, Take over.
+- Framing: the agent helps the coordinator. The coordinator sees the live transcript and can take over with one click.
+- LLM text calls (`lib/llm.js`) are optional. If `XAI_API_KEY` or `XAI_TEXT_MODEL` is empty, use the pattern parser.
+- Never log or print the API key.
